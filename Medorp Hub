@@ -1,0 +1,27 @@
+-- LocalScript (Place inside a ScreenGui)
+local player = game.Players.LocalPlayer
+local character = player.Character or player.CharacterAdded:Wait()
+local humanoid = character:WaitForChild("Humanoid")
+local rootPart = character:WaitForChild("HumanoidRootPart")
+
+local flySpeed = 50
+local bodyVelocity = Instance.new("BodyVelocity")
+bodyVelocity.MaxForce = Vector3.new(0, 0, 0)
+bodyVelocity.Velocity = Vector3.new(0, 0, 0)
+bodyVelocity.Parent = rootPart
+
+local function startFlying()
+    print("Wings deployed, ascending into the sky.")
+    bodyVelocity.MaxForce = Vector3.new(1, 1, 1) * math.huge
+    bodyVelocity.Velocity = Vector3.new(0, flySpeed, 0)
+end
+
+local function stopFlying()
+    print("Landed safely, returning to gravity.")
+    bodyVelocity.MaxForce = Vector3.new(0, 0, 0)
+    bodyVelocity.Velocity = Vector3.new(0, 0, 0)
+end
+
+-- Assuming your button names in the ScreenGui are 'FlyButton' and 'StopButton'
+script.Parent.FlyButton.MouseButton1Click:Connect(startFlying)
+script.Parent.StopButton.MouseButton1Click:Connect(stopFlying)
